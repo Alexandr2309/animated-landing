@@ -1,0 +1,67 @@
+.loader {
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+
+.loader::before,
+.loader::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10em;
+  height: 10em;
+  background-image:
+    radial-gradient(circle 3px, #fff 100%, transparent 0),
+    radial-gradient(circle 3px, #fff 100%, transparent 0),
+    radial-gradient(circle 3px, #fff 100%, transparent 0),
+    radial-gradient(circle 3px, #fff 100%, transparent 0),
+    radial-gradient(circle 3px, #fff 100%, transparent 0),
+    radial-gradient(circle 3px, #fff 100%, transparent 0),
+    radial-gradient(circle 3px, #fff 100%, transparent 0),
+    radial-gradient(circle 3px, #fff 100%, transparent 0);
+  background-position:
+    0 -3em,
+    0 3em,
+    3em 0,
+    -3em 0,
+    2em -2em,
+    -2em -2em,
+    2em 2em,
+    -2em 2em;
+  background-repeat: no-repeat;
+  font-size: 1px;
+  border-radius: 50%;
+  animation: blast 1s ease-in infinite;
+}
+
+.loader::after {
+  font-size: 1px;
+  background: #fff;
+  animation: bounce 1s ease-in infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% { font-size: 1px; }
+  50% { font-size: 2px; }
+}
+
+@keyframes blast {
+  0%,
+  40% {
+    font-size: 1px;
+  }
+
+  70% {
+    opacity: 1;
+    font-size: 6px;
+  }
+
+  100% {
+    font-size: 8px;
+    opacity: 0;
+  }
+}

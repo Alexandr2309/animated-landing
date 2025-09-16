@@ -1,0 +1,52 @@
+.flex {
+  display: flex;
+
+  // align-items
+  &_align {
+    &--center {
+      align-items: center;
+    }
+
+    &--end {
+      align-items: flex-end;
+    }
+
+    &--start {
+      align-items: flex-start;
+    }
+  }
+
+  // justify-content
+  &_justify {
+    &--start {
+      justify-content: flex-start;
+    }
+
+    &--center {
+      justify-content: center;
+    }
+
+    &--end {
+      justify-content: flex-end;
+    }
+
+    &--between {
+      justify-content: space-between;
+    }
+  }
+
+  // flex-direction
+  &_direction {
+    &--row {
+      flex-direction: row;
+    }
+
+    &--column {
+      flex-direction: column;
+    }
+  }
+
+  &--max {
+    width: 100%;
+  }
+}

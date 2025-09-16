@@ -1,0 +1,21 @@
+/**
+  Common sizes, heights and any other values except breakpoints and vars
+ */
+$header-height: 50px;
+
+/**
+  Common colors
+*/
+$overlay-bg: rgb(0 0 0 / 50%);
+
+/**
+  Font
+*/
+$font-family-fallback: var(--font-marko-one) , serif;
+$font-family-main: var(--font-inter), var(--font-marko-one), sans-serif;
+
+/**
+  Transitions
+*/
+$app-transition: 350ms;
+$default-transition: $app-transition ease;

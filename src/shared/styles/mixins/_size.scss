@@ -1,0 +1,6 @@
+@mixin size($size) {
+  max-width: $size;
+  max-height: $size;
+  min-width: $size;
+  min-height: $size;
+}

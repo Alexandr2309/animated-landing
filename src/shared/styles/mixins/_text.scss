@@ -1,0 +1,23 @@
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin line-clamp($lines: 2) {
+  display: box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+}
+
+@mixin disable-select() {
+  -webkit-touch-callout: none; // iOS safari
+  user-select: none; // safari
+}
+
+@mixin text-gradient() {
+  background: linear-gradient(92.93deg, #95e792 0%, #f7cd72 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

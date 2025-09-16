@@ -1,0 +1,154 @@
+@mixin variant-styles($bg, $bg-hover, $content, $content-hover) {
+  color: $content;
+  background: $bg;
+
+  &.hovered {
+    color: $content-hover;
+    background: $bg-hover;
+    box-shadow: unset;
+    cursor: pointer;
+
+    .icon svg {
+      fill: $content-hover;
+    }
+  }
+
+  @include color-svg($content);
+}
+
+.button {
+  @include flex-row-center(8px);
+  @include variant-styles(
+    linear-gradient(180deg, #4caae9 0%, #5b79e6 100%),
+    linear-gradient(0deg, #5B79E6, #5B79E6),
+    #fff,
+    #fff
+  );
+
+  font-family: $font-family-main;
+  transition:
+    opacity $default-transition,
+    background $default-transition,
+    box-shadow $default-transition;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  padding: 12px 10px;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  border-radius: 100px;
+  border: 1px solid #fff;
+  box-shadow: 0 2px 0 0 #4560c3;
+
+  .icon svg {
+    transition: fill $default-transition;
+  }
+
+  .content {
+    transition: color $default-transition;
+  }
+
+  &.pressed {
+    background: linear-gradient(180deg, #4560c3 0%, #5b79e6 100%);
+    box-shadow: unset;
+  }
+
+  &.disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+}
+
+.m {
+  min-height: 54px;
+  max-height: 54px;
+}
+
+.secondary {
+  @include variant-styles(
+    transparent,
+    #E6EBFB,
+    #5B79E6,
+    #5B79E6
+  );
+
+  border: none;
+  box-shadow: unset;
+
+  &.pressed {
+    background: #e6ebfb;
+
+    .content {
+      --gradient:
+        linear-gradient(0deg, #5b79e6, #5b79e6),
+        linear-gradient(0deg, rgb(0 0 0 / 25%), rgb(0 0 0 / 25%));
+
+      background-image: var(--gradient);
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.fillContainer {
+  width: 100%;
+}
+
+.ghost {
+  @include variant-styles(
+    transparent,
+    transparent,
+    #5B79E6,
+    #5B79E6
+  );
+
+  box-shadow: none;
+  border: 1px solid #5b79e6;
+  border-radius: 100px;
+
+  &.pressed {
+    background: #e6ebfb;
+    box-shadow: unset;
+
+    .content {
+      --gradient:
+        linear-gradient(0deg, #5b79e6, #5b79e6),
+        linear-gradient(0deg, rgb(0 0 0 / 25%), rgb(0 0 0 / 25%));
+
+      background-image: var(--gradient);
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .icon svg {
+      fill: #5b79e6;
+      opacity: 0.75;
+    }
+  }
+
+  &.hovered {
+    background: #e6ebfb;
+  }
+}
+
+.buttonLoader {
+  z-index: 10;
+  position: absolute;
+}
+
+.loading {
+  > :not(.buttonLoader) {
+    opacity: 0;
+  }
+
+  animation: oscillating 2s ease infinite;
+}

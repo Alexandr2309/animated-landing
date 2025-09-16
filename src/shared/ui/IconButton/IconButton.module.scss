@@ -1,0 +1,36 @@
+.button {
+  padding: 0;
+  box-shadow: none;
+  width: 32px;
+  aspect-ratio: 1;
+  background-color: transparent;
+  transition:
+    background-color $default-transition,
+    opacity $default-transition;
+  opacity: 0.75;
+  justify-content: center;
+  border-radius: 4px;
+
+  @include color-svg(var(--icon-color));
+  @include flex-row-center;
+
+  svg {
+    transition: fill $default-transition;
+  }
+
+  &.hovered {
+    opacity: 1;
+  }
+
+  &.pressed {
+    --bg-color: #ffffffe5;
+
+    opacity: 1;
+
+    @include color-svg(var(--icon-color));
+  }
+
+  &.disabled {
+    @include disabled;
+  }
+}

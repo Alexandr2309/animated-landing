@@ -1,0 +1,13 @@
+.container {
+  --header-gradient-from-position: 0%;
+  --header-gradient-from: hsl(0deg 0% 100% / 20%) var(--header-gradient-from-position);
+  --header-gradient-to: hsl(0deg 0% 100% / 0%) var(--header-gradient-to-position);
+  --header-gradient-stops: var(--header-gradient-from), var(--header-gradient-to);
+
+  $header-background-gradient: linear-gradient(to bottom, var(--header-gradient-stops));
+
+  @include flex-center;
+
+  height: $header-height;
+  background-image: $header-background-gradient;
+}

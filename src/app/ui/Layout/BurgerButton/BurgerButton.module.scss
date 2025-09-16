@@ -1,0 +1,65 @@
+.button {
+  --line-color: #fff;
+
+  height: 40px;
+  width: 40px;
+  position: relative;
+  transition: transform 500ms ease-in-out;
+  transform: rotate(0);
+
+  & div {
+    position: absolute;
+    width: 24px;
+    height: 1.5px;
+    background-color: var(--line-color);
+    opacity: 1;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition:
+      transform $default-transition,
+      opacity $default-transition,
+      background-color $default-transition;
+  }
+
+  @include hover {
+    --line-color: #000;
+  }
+
+  @include active {
+    --line-color: #000;
+  }
+
+  @include focus {
+    --line-color: #000;
+  }
+
+  > :nth-child(1) {
+    top: 30%;
+  }
+
+  > :nth-child(2) {
+    top: 50%;
+  }
+
+  > :nth-child(3) {
+    top: 70%;
+  }
+
+  &.opened {
+    transform: rotate(180deg);
+
+    > :nth-child(1) {
+      top: 50%;
+      transform: translate(-50%) rotate(-45deg);
+    }
+
+    > :nth-child(2) {
+      opacity: 0;
+    }
+
+    > :nth-child(3) {
+      top: 50%;
+      transform: translate(-50%) rotate(45deg);
+    }
+  }
+}

@@ -1,0 +1,19 @@
+.iconWrapper {
+  --col-gap: 8px;
+
+  @include flex-row-center(var(--col-gap));
+
+  width: 100%;
+}
+
+.s {
+  column-gap: 4px;
+}
+
+.right {
+  flex-direction: row-reverse;
+}
+
+.justifyCenter {
+  justify-content: center;
+}

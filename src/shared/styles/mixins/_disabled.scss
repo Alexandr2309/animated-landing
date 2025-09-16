@@ -1,0 +1,6 @@
+@mixin disabled {
+  &[data-disabled='true'],
+  &:disabled {
+    @content;
+  }
+}

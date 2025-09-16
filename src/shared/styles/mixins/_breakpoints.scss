@@ -1,0 +1,48 @@
+@use '../vars' as *;
+
+/**
+     Breakpoint mixins
+*/
+
+@mixin breakpoint-down($breakpoint) {
+  // to match responsive props
+  @media (width <= calc(#{$breakpoint} - 1px)) {
+    @content;
+  }
+}
+
+@mixin xl-down() {
+  @include breakpoint-down($breakpoint-xl) {
+    @content;
+  }
+}
+
+@mixin lg-down() {
+  @include breakpoint-down($breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin md-down() {
+  @include breakpoint-down($breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin sm-down() {
+  @include breakpoint-down($breakpoint-sm) {
+    @content;
+  }
+}
+
+@mixin xs-down() {
+  @include breakpoint-down($breakpoint-xs) {
+    @content;
+  }
+}
+
+@mixin xxs-down() {
+  @include breakpoint-down($breakpoint-xxs) {
+    @content;
+  }
+}
